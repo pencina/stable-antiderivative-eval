@@ -1,5 +1,5 @@
-numpy==2.5.1
-mpmath==1.3.0
-matplotlib==3.11.0
-scipy==1.18.0
-sympy==1.14.0
+# Versions used for the results of the paper (Python 3.13.5)
+numpy==2.5.5
+mpmath==1.4.1
+scipy==1.18.1
+matplotlib==3.11.2

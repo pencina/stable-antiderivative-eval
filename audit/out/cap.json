@@ -1,0 +1,279 @@
+[
+ {
+  "suite": "cap=50",
+  "inputs": 300,
+  "accepted": 258,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46713816646653145,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "closed-fallback": 44,
+   "closed": 91,
+   "series": 111,
+   "underflow": 9,
+   "overflow": 33,
+   "series2": 12
+  },
+  "time_s": 0.1,
+  "normal": {
+   "accepted": 258,
+   "max_eps": 4421.6764680353035,
+   "median_eps": 2.0195713295881506,
+   "p95_eps": 210.37217034610856
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 4421.6764680353035,
+   "args": [
+    1.026221029522708,
+    0.6982439916673889,
+    8.81406133961549,
+    136.12521580251288,
+    3
+   ],
+   "kw": {
+    "cap": 50
+   },
+   "branch": "closed-fallback"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ },
+ {
+  "suite": "cap=100",
+  "inputs": 300,
+  "accepted": 258,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46713816646653145,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "closed-fallback": 31,
+   "closed": 91,
+   "series": 129,
+   "underflow": 9,
+   "overflow": 33,
+   "series2": 7
+  },
+  "time_s": 0.1,
+  "normal": {
+   "accepted": 258,
+   "max_eps": 1363.4353637114584,
+   "median_eps": 2.074476832007069,
+   "p95_eps": 97.0651067560392
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 1363.4353637114584,
+   "args": [
+    0.010633951615905525,
+    9.348427748163022,
+    0.6212886564323098,
+    302.6214105889642,
+    3
+   ],
+   "kw": {
+    "cap": 100
+   },
+   "branch": "closed-fallback"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ },
+ {
+  "suite": "cap=500",
+  "inputs": 300,
+  "accepted": 258,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46713816646653145,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "closed-fallback": 6,
+   "closed": 91,
+   "series": 161,
+   "underflow": 9,
+   "overflow": 33
+  },
+  "time_s": 0.1,
+  "normal": {
+   "accepted": 258,
+   "max_eps": 1074.4615276167751,
+   "median_eps": 2.614967987039054,
+   "p95_eps": 46.698178343881644
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 1074.4615276167751,
+   "args": [
+    0.061581616610838316,
+    6.733050692203958,
+    0.23093690059549485,
+    1235.64880840074,
+    3
+   ],
+   "kw": {
+    "cap": 500
+   },
+   "branch": "closed-fallback"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ },
+ {
+  "suite": "cap=2000",
+  "inputs": 300,
+  "accepted": 258,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46713816646653145,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "series": 166,
+   "closed": 91,
+   "underflow": 9,
+   "overflow": 33,
+   "closed-fallback": 1
+  },
+  "time_s": 0.0,
+  "normal": {
+   "accepted": 258,
+   "max_eps": 1074.4615276167751,
+   "median_eps": 2.614967987039054,
+   "p95_eps": 46.698178343881644
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 1074.4615276167751,
+   "args": [
+    0.061581616610838316,
+    6.733050692203958,
+    0.23093690059549485,
+    1235.64880840074,
+    3
+   ],
+   "kw": {
+    "cap": 2000
+   },
+   "branch": "closed-fallback"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ },
+ {
+  "suite": "cap=10000",
+  "inputs": 300,
+  "accepted": 258,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46713816646653145,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "series": 166,
+   "closed": 91,
+   "underflow": 9,
+   "overflow": 33,
+   "closed-fallback": 1
+  },
+  "time_s": 0.0,
+  "normal": {
+   "accepted": 258,
+   "max_eps": 1074.4615276167751,
+   "median_eps": 2.614967987039054,
+   "p95_eps": 46.698178343881644
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 1074.4615276167751,
+   "args": [
+    0.061581616610838316,
+    6.733050692203958,
+    0.23093690059549485,
+    1235.64880840074,
+    3
+   ],
+   "kw": {
+    "cap": 10000
+   },
+   "branch": "closed-fallback"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ }
+]

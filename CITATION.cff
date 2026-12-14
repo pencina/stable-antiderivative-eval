@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this software."
+title: "stable-antiderivative-eval: numerical stability of equivalent closed forms for the integral of t^m (at+b)^n"
+type: software
+authors:
+  - family-names: "Encina Lopez"
+    given-names: "Pablo"
+    orcid: "https://orcid.org/0000-0002-7085-9000"
+version: "2.0.0"
+license: MIT
+doi: 10.5281/zenodo.21313888
+repository-code: "https://github.com/pencina/stable-antiderivative-eval"
+preferred-citation:
+  type: article
+  title: "Numerical stability of equivalent closed forms for the integral of t^m (at+b)^n: A cancellation predictor and adaptive evaluation scheme"
+  authors:
+    - family-names: "Encina Lopez"
+      given-names: "Pablo"
+      orcid: "https://orcid.org/0000-0002-7085-9000"
+  journal: "AIMS Mathematics"
+  status: submitted

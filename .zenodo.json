@@ -1,4 +1,7 @@
 {
+  "title": "stable-antiderivative-eval: numerical stability of equivalent closed forms for the integral of t^m (at+b)^n",
+  "version": "2.0.0",
+  "description": "Reference implementation (stable_eval.py) of the adaptive evaluation scheme, and the scripts, tests and results that reproduce every table and figure of the manuscript 'Numerical stability of equivalent closed forms for the integral of t^m (at+b)^n: A cancellation predictor and adaptive evaluation scheme' (AIMS Mathematics, revised version).",
   "creators": [
     {
       "name": "Encina Lopez, Pablo",

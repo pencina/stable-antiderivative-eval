@@ -1,192 +1,97 @@
-# make_figures.py
-# Generates the figures for "Stable Evaluation of Antiderivatives of
-# int x^m (ax+b)^n dx".  All reference values are computed in 50-digit
-# arithmetic (mpmath) so that reference error never contaminates the
-# measured float64 errors.  Requires: numpy, matplotlib, mpmath.
-#
-#   Fig. 1  fig_error_landscape.pdf   relerr of F1, F2 (definite integral)
-#                                     vs x; band separation ~ alpha_1(n)=11
-#   Fig. 2  fig_anatomy_xstar.pdf     top: |(n+1)ax-b|; bottom: expression
-#                                     vs definite-integral error near x*
-#   Fig. 3  fig_algorithm.pdf         (optional, not yet referenced in the
-#                                     paper) corrected algorithm error
-#                                     profile across twelve decades
-
-import numpy as np
+"""make_figures.py -- regenerates the manuscript figures with the binary-exponent reference."""
+import math, numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from mpmath import mp, mpf, quad as mpquad
-
-mp.dps = 50
-EPS = 2.220446049250313e-16
-
-# ----------------------------------------------------------------------
-# problem setup: case study m=1, n=-9/10, (a,b)=(3,1)
+from mpmath import mp, mpf
+from stable_eval import *
+plt.rcParams.update({"font.size": 10, "font.family": "serif", "mathtext.fontset": "cm"})
 a, b, n = 3.0, 1.0, -0.9
-A, B, N = mpf(3), mpf(1), mpf(-9) / 10
-XSTAR = b / (a * (n + 1.0))                      # = 10/3
+xstar = b / (a * (n + 1))
 
-def refI(x):
-    """50-digit reference for the definite integral I(x)."""
-    return mpquad(lambda t: t * (A * t + B) ** N, [0, mpf(x)])
+# ---- Figure 1: error landscape
+xs = np.logspace(-2, 6, 400)
+e1 = [max(relerr(I_F1_naive(x, a, b, n, 1), ref_I(x, a, b, n, 1)), 1e-18) for x in xs]
+e2 = [max(relerr(I_F2_naive(x, a, b, n, 1), ref_I(x, a, b, n, 1)), 1e-18) for x in xs]
+fig, ax = plt.subplots(figsize=(6.4, 3.6))
+ax.loglog(xs, e2, ".", ms=3, color="C3", label=r"$F_2$ (parts form)")
+ax.loglog(xs, e1, ".", ms=3, color="C0", label=r"$F_1$ (substitution form)")
+ax.axhline(EPS64, ls=":", color="gray", lw=0.8); ax.text(1.2e-2, EPS64 * 1.25, r"$\epsilon_{\rm mach}$", color="gray", fontsize=8)
+ax.axvline(xstar, ls="-.", color="C2", lw=1); ax.text(xstar * 1.15, 3e-13, r"$x^\star=\frac{b}{a(n+1)}$", color="C2", fontsize=9)
+ax.set_xlabel(r"$x$"); ax.set_ylabel(r"relative error of $F(x)-F(0)$"); ax.set_ylim(2e-17, 3e-12); ax.legend(loc="upper right", fontsize=8)
+fig.tight_layout(); fig.savefig("fig_error_landscape.pdf"); plt.close(fig)
 
-def refF(x):
-    """50-digit reference for the antiderivative value F(x) (F1 form)."""
-    U = A * mpf(x) + B
-    return U ** (N + 2) / (A * A * (N + 2)) - B * U ** (N + 1) / (A * A * (N + 1))
-
-def F1(x):
+# ---- Figure 2: anatomy of the cancellation point
+def Fv(x, form):
     u = a * x + b
-    return u ** (n + 2) / (a * a * (n + 2)) - b * u ** (n + 1) / (a * a * (n + 1))
+    if form == 1: return u**(n + 2) / (a * a * (n + 2)) - b * u**(n + 1) / (a * a * (n + 1))
+    return x * u**(n + 1) / (a * (n + 1)) - u**(n + 2) / (a * a * (n + 1) * (n + 2))
+def Fref(x):
+    with mp.workdps(80):
+        x_, a_, b_, n_ = mpf(x), mpf(a), mpf(b), mpf(n)
+        u = a_ * x_ + b_
+        return u**(n_ + 2) / (a_**2 * (n_ + 2)) - b_ * u**(n_ + 1) / (a_**2 * (n_ + 1))
+ds = np.logspace(-9, math.log10(0.4), 34)
+v1, v2, i1, i2 = [], [], [], []
+for d in ds:
+    x = xstar * (1 + d); fr = Fref(x); r = ref_I(x, a, b, n, 1)
+    v1.append(float(abs((mpf(Fv(x, 1)) - fr) / fr))); v2.append(float(abs((mpf(Fv(x, 2)) - fr) / fr)))
+    i1.append(max(relerr(I_F1_naive(x, a, b, n, 1), r), 1e-18)); i2.append(max(relerr(I_F2_naive(x, a, b, n, 1), r), 1e-18))
+fig, ax = plt.subplots(2, 1, figsize=(6.4, 5.6), gridspec_kw={"height_ratios": [1, 2]})
+xx = np.linspace(0, 8, 300)
+ax[0].plot(xx, np.abs((n + 1) * a * xx - b), color="k", lw=1); ax[0].axvline(xstar, ls="-.", color="C2", lw=1)
+ax[0].text(xstar + 0.1, 1.0, r"$x^\star=b/[a(n+1)]$", color="C2", fontsize=9)
+ax[0].set_xlabel(r"$x$"); ax[0].set_ylabel(r"$|(n+1)ax-b|$"); ax[0].set_xlim(0, 8)
+ax[1].loglog(ds, v2, "-s", ms=3, color="C3", label=r"$F_2(x)$ (antiderivative value)")
+ax[1].loglog(ds, v1, "-o", ms=3, color="C0", label=r"$F_1(x)$ (antiderivative value)")
+ax[1].loglog(ds, i2, "--s", ms=3, mfc="none", color="C3", label=r"$F_2(x)-F_2(0)$ (definite integral)")
+ax[1].loglog(ds, i1, "--o", ms=3, mfc="none", color="C0", label=r"$F_1(x)-F_1(0)$ (definite integral)")
+ax[1].loglog(ds, EPS64 / ds, ":", color="gray", lw=0.9); ax[1].text(3e-8, 2.2e-8, r"$\epsilon_{\rm mach}/|\delta|$", color="gray", fontsize=8, rotation=-22)
+ax[1].set_xlabel(r"$|\delta|$, where $x=x^\star(1+\delta)$"); ax[1].set_ylabel("relative error"); ax[1].legend(fontsize=7.5, loc="upper right")
+fig.tight_layout(); fig.savefig("fig_anatomy_xstar.pdf"); plt.close(fig)
 
-def F2(x):
-    u = a * x + b
-    return x * u ** (n + 1) / (a * (n + 1)) - u ** (n + 2) / (a * a * (n + 1) * (n + 2))
+# ---- Figure 3: evaluation schemes
+xs = np.logspace(-6, 6, 500)
+fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.6), sharey=True)
+for k, (nn, lab) in enumerate([(-0.9, r"$n=-9/10$"), (-1 + 2.0**-20, r"$n=-1+2^{-20}$")]):
+    ef, eo, ev = [], [], []
+    for x in xs:
+        r = ref_I(x, a, b, nn, 1)
+        ef.append(max(relerr(I_F2_naive(x, a, b, nn, 1), r), 1e-18))
+        eo.append(max(relerr(alg1_original(x, a, b, nn), r), 1e-18))
+        ev.append(max(relerr(stable_I(x, a, b, nn, 1)[0], r), 1e-18))
+    ax[k].loglog(xs, np.minimum(ef, 1e3), ".", ms=2.5, color="C3", label=r"$F_2(x)-F_2(0)$, direct")
+    ax[k].loglog(xs, eo, ".", ms=2.5, color="C1", label="threshold hybrid (Section 5.1)")
+    ax[k].loglog(xs, ev, ".", ms=2.5, color="C0", label="revised scheme (Algorithm 1)")
+    ax[k].axhline(EPS64, ls=":", color="gray", lw=0.8)
+    ax[k].set_title(lab, fontsize=10); ax[k].set_xlabel(r"$x$")
+ax[0].set_ylabel(r"relative error of $I_1(x)$"); ax[0].set_ylim(2e-18, 1e4); ax[1].legend(fontsize=7.5, loc="upper right")
+fig.tight_layout(); fig.savefig("fig_algorithm.pdf"); plt.close(fig)
 
-def I_series(x, kmax=400):
-    """Binomial series (eq. 12 in the paper), |ax/b| < 1."""
-    s = b ** n * x * x / 2.0
-    c = 1.0
-    for k in range(1, kmax):
-        c *= (n - (k - 1)) / k
-        t = c * a ** k * b ** (n - k) * x ** (k + 2) / (k + 2)
-        s += t
-        if abs(t) < 0.25 * EPS * abs(s):
-            break
-    return s
-
-def relerr(v, r):
-    return float(abs((mpf(v) - r) / r))
-
-# ----------------------------------------------------------------------
-# global style: sized for elsarticle single column (~5.3 in text width)
-plt.rcParams.update({
-    "font.size": 9,
-    "font.family": "serif",
-    "mathtext.fontset": "cm",
-    "axes.linewidth": 0.6,
-    "lines.linewidth": 1.0,
-    "legend.frameon": False,
-    "figure.dpi": 150,
-})
-C1, C2, C3 = "#1a5fb4", "#c01c28", "#26a269"   # F1 blue, F2 red, aux green
-
-# ======================================================================
-# Figure 1: error landscape of the definite integral
-# ======================================================================
-print("Figure 1 ...")
-xs = np.logspace(-2, 6, 220)
-e1 = np.empty_like(xs)
-e2 = np.empty_like(xs)
-for i, x in enumerate(xs):
-    r = refI(x)
-    e1[i] = relerr(F1(x) - F1(0), r)
-    e2[i] = relerr(F2(x) - F2(0), r)
-
-fig, ax = plt.subplots(figsize=(5.3, 3.1))
-ax.loglog(xs, e2, ".", ms=2.5, color=C2, alpha=0.75,
-          label=r"$F_2$ (parts form)"
-ax.loglog(xs, e1, ".", ms=2.5, color=C1, alpha=0.75, label=r"$F_1$")
-ax.axhline(EPS, color="0.55", lw=0.6, ls=":")
-ax.text(2e-2, EPS * 1.35, r"$\epsilon_{\rm mach}$", color="0.35", fontsize=8)
-ax.axhline(11 * EPS, color="0.55", lw=0.6, ls="--")
-ax.text(2e-2, 11 * EPS * 1.35, r"$\alpha_1(-9/10)\,\epsilon_{\rm mach}=11\,\epsilon_{\rm mach}$",
-        color="0.35", fontsize=8)
-ax.axvline(XSTAR, color=C3, lw=0.7, ls="-.")
-ax.text(XSTAR * 1.25, 3e-13, r"$x^{\star}=\frac{b}{a(n+1)}$",
-        color=C3, fontsize=8)
-ax.set_xlabel(r"$x$")
-ax.set_ylabel(r"relative error of $F(x)-F(0)$")
-ax.set_ylim(3e-17, 2e-12)
-ax.legend(loc="upper right", fontsize=8)
-fig.tight_layout()
-fig.savefig("fig_error_landscape.pdf")
-plt.close(fig)
-
-# ======================================================================
-# Figure 2: anatomy of the critical point
-# ======================================================================
-print("Figure 2 ...")
-deltas = np.logspace(-9, -0.5, 34)
-
-exp1 = np.empty_like(deltas)   # expression relerr of F1(x)
-exp2 = np.empty_like(deltas)   # expression relerr of F2(x)
-di1  = np.empty_like(deltas)   # definite-integral relerr, F1
-di2  = np.empty_like(deltas)   # definite-integral relerr, F2
-for i, d in enumerate(deltas):
-    x  = XSTAR * (1.0 + d)
-    rF = refF(x)
-    rI = refI(x)
-    exp1[i] = relerr(F1(x), rF)
-    exp2[i] = relerr(F2(x), rF)
-    di1[i]  = relerr(F1(x) - F1(0), rI)
-    di2[i]  = relerr(F2(x) - F2(0), rI)
-
-fig, (axt, axb) = plt.subplots(
-    2, 1, figsize=(5.3, 4.4), height_ratios=[1, 1.6], sharex=False)
-
-# --- top panel: the vanishing factor ---------------------------------
-xg = np.linspace(0.0, 8.0, 400)
-axt.plot(xg, np.abs((n + 1) * a * xg - b), color="0.2", lw=1.0)
-axt.axvline(XSTAR, color=C3, lw=0.8, ls="-.")
-axt.text(XSTAR + 0.12, 0.85, r"$x^{\star}=b/[a(n+1)]$", color=C3, fontsize=8)
-axt.set_xlabel(r"$x$")
-axt.set_ylabel(r"$|(n+1)ax-b|$")
-axt.set_xlim(0, 8)
-axt.set_ylim(bottom=0)
-
-# --- bottom panel: expression vs definite-integral error --------------
-axb.loglog(deltas, exp2, "s-", ms=3, color=C2, lw=0.9,
-           label=r"$F_2(x)$  (expression value)")
-axb.loglog(deltas, exp1, "o-", ms=3, color=C1, lw=0.9,
-           label=r"$F_1(x)$  (expression value)")
-axb.loglog(deltas, di2, "s--", ms=3, color=C2, lw=0.9, mfc="none",
-           label=r"$F_2(x)-F_2(0)$  (definite integral)")
-axb.loglog(deltas, di1, "o--", ms=3, color=C1, lw=0.9, mfc="none",
-           label=r"$F_1(x)-F_1(0)$  (definite integral)")
-guide = EPS / deltas
-axb.loglog(deltas, guide, ":", color="0.5", lw=0.8)
-axb.text(2.5e-8, EPS / 2.5e-8 * 2.5, r"$\epsilon_{\rm mach}/|\delta|$",
-         color="0.35", fontsize=8, rotation=-24)
-axb.set_xlabel(r"$|\delta|$,   where $x=x^{\star}(1+\delta)$")
-axb.set_ylabel("relative error")
-axb.set_ylim(5e-18, 5e-6)
-axb.legend(loc="upper right", fontsize=7.2)
-fig.tight_layout()
-fig.savefig("fig_anatomy_xstar.pdf")
-plt.close(fig)
-
-# ======================================================================
-# Figure 3 (optional): corrected algorithm across twelve decades
-# ======================================================================
-print("Figure 3 ...")
-xs = np.logspace(-6, 6, 160)
-e_alg = np.empty_like(xs)
-e_f2  = np.empty_like(xs)
-for i, x in enumerate(xs):
-    r = refI(x)
-    v = I_series(x) if (b > 0 and a * x <= 0.9 * b) else F1(x) - F1(0)
-    e_alg[i] = relerr(v, r)
-    e_f2[i]  = relerr(F2(x) - F2(0), r)
-
-fig, ax = plt.subplots(figsize=(5.3, 3.0))
-ax.loglog(xs, e_f2, ".", ms=2.5, color=C2, alpha=0.7,
-          label=r"CAS default: $F_2(x)-F_2(0)$")
-ax.loglog(xs, e_alg, ".", ms=2.5, color=C1, alpha=0.9,
-          label="Algorithm 1 (series + $F_1$)")
-ax.axhline(EPS, color="0.55", lw=0.6, ls=":")
-ax.text(2e-6, EPS * 1.4, r"$\epsilon_{\rm mach}$", color="0.35", fontsize=8)
-ax.axvline(0.9 * b / a, color=C3, lw=0.7, ls="-.")
-ax.text(0.9 * b / a * 1.3, 1e-6, "series/$F_1$\nhandoff", color=C3, fontsize=7.5)
-ax.set_xlabel(r"$x$")
-ax.set_ylabel(r"relative error of $I(x)$")
-ax.set_ylim(3e-17, 3e0)
-ax.legend(loc="upper right", fontsize=8)
-fig.tight_layout()
-fig.savefig("fig_algorithm.pdf")
-plt.close(fig)
-
-print("done: fig_error_landscape.pdf, fig_anatomy_xstar.pdf, fig_algorithm.pdf")
-print(f"sanity: max Algorithm-1 error on grid = {e_alg.max():.2e} "
-      f"({e_alg.max()/EPS:.1f} eps)")
+# ---- Figure 4: error distributions
+fig, ax = plt.subplots(1, 2, figsize=(9.6, 3.6))
+xs = np.logspace(2, 5, 1500)
+for m, ls in [(1, "-"), (2, "--"), (4, ":")]:
+    e1, e2 = [], []
+    for x in xs:
+        r = ref_I(x, a, b, -0.875, m, dps=60)
+        e1.append(relerr(I_F1_naive(x, a, b, -0.875, m), r) / EPS64)
+        e2.append(relerr(I_F2_naive(x, a, b, -0.875, m), r) / EPS64)
+    for e, c, lab in [(e1, "C0", rf"$F_1$, $m={m}$"), (e2, "C3", rf"$F_2$, $m={m}$")]:
+        e = np.sort(np.maximum(e, 1e-2))
+        ax[0].plot(e, np.arange(1, len(e) + 1) / len(e), ls, color=c, label=lab)
+ax[0].set_xscale("log"); ax[0].set_xlabel(r"relative error / $\epsilon_{\rm mach}$"); ax[0].set_ylabel("empirical distribution function")
+ax[0].set_title(r"$x\in[10^2,10^5]$, $n=-7/8$", fontsize=10); ax[0].legend(fontsize=7.5); ax[0].grid(alpha=.3)
+xs = np.logspace(-6, 6, 2400)
+for nn, c, lab in [(-0.9, "C0", r"$n=-9/10$"), (-0.99, "C1", r"$n=-99/100$"), (-1 + 2.0**-20, "C2", r"$n=-1+2^{-20}$"), (-1.9, "C4", r"$n=-19/10$")]:
+    eo, ev = [], []
+    for x in xs:
+        r = ref_I(x, a, b, nn, 1)
+        eo.append(relerr(alg1_original(x, a, b, nn), r) / EPS64); ev.append(relerr(stable_I(x, a, b, nn, 1)[0], r) / EPS64)
+    ev = np.sort(np.maximum(ev, 1e-2)); eo = np.sort(np.maximum(eo, 1e-2))
+    ax[1].plot(ev, np.arange(1, len(ev) + 1) / len(ev), "-", color=c, label=lab + ", Algorithm 1")
+    ax[1].plot(eo, np.arange(1, len(eo) + 1) / len(eo), ":", color=c, label=lab + ", threshold hybrid")
+ax[1].set_xscale("log"); ax[1].set_xlabel(r"relative error / $\epsilon_{\rm mach}$")
+ax[1].set_title(r"$x\in[10^{-6},10^{6}]$, $m=1$", fontsize=10); ax[1].legend(fontsize=6.5); ax[1].grid(alpha=.3)
+fig.tight_layout(); fig.savefig("fig_distribution.pdf"); plt.close(fig)
+print("figures written")

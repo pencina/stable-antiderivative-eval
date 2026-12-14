@@ -1,0 +1,18 @@
+Python 3.13.5 | NumPy 2.5.5 | mpmath 1.4.1 | SciPy 1.18.1 | Matplotlib 3.11.2 | Linux-6.12.94+deb13-amd64-x86_64-with-glibc2.41
+results.md rc=0 41.540889197 s
+extra_numbers.txt rc=0 3.816172319 s
+make_figures_log.txt rc=0 4.831204085 s
+targeted_results.txt rc=0 4.746040361 s
+stress_results.txt rc=0 27.775908140 s
+large_m_results.txt rc=0 63.127844839 s
+range_results.txt rc=0 .865328661 s
+audit/out/m_sweep.log rc=0 15.340109970 s
+audit/out/n0_b0_x0.log rc=0 1.857956182 s
+audit/out/log_adjacent.log rc=0 4.163527646 s
+audit/out/range_limits.log rc=0 7.791437296 s
+audit/out/extreme_scales.log rc=0 .855648319 s
+audit/out/transitions.log rc=0 2.564479487 s
+audit/out/kappa_max.log rc=0 20.722687902 s
+audit/out/cap.log rc=0 .503202758 s
+audit/out/make_tables.log rc=0 .016776377 s
+DONE

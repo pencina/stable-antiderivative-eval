@@ -1,0 +1,53 @@
+[
+ {
+  "suite": "branch_transitions",
+  "inputs": 1230,
+  "accepted": 1230,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.46490518960300464,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "series": 655,
+   "closed": 243,
+   "series2": 332
+  },
+  "time_s": 2.4,
+  "normal": {
+   "accepted": 1230,
+   "max_eps": 244.0202929109035,
+   "median_eps": 1.271985342116125,
+   "p95_eps": 29.493529203407757
+  },
+  "subnormal": {
+   "accepted": 0,
+   "max_eps": null,
+   "median_eps": null,
+   "p95_eps": null
+  },
+  "worst": {
+   "err_eps": 244.0202929109035,
+   "args": [
+    0.5516659370134398,
+    3.0,
+    0.21151954464876976,
+    40.0,
+    16
+   ],
+   "kw": {},
+   "branch": "series"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ }
+]

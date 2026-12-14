@@ -1,0 +1,23 @@
+[case] n=-9/10: F1 median 9.43e-16 (4.25 eps), F2 median 8.89e-15 (40.0 eps), median pointwise ratio 9.46, ratio of medians 9.42
+[case] n=-7/8: F1 median 7.35e-17 (0.33 eps), F2 median 7.42e-16 (3.3 eps), median pointwise ratio 9.91, ratio of medians 10.10
+[snippet] x=1e4: F1 9.23e-16, F2 9.78e-15
+[xstar] fl(x*) = 3.333333333333334
+[xstar] definite integral, |delta| in [1e-8,0.5], 120 points: F1 2.1e-17..7.8e-16 (median 3.3e-16); F2 9.1e-17..6.6e-15 (median 2.3e-15)
+[xstar] antiderivative value at delta=1e-08: F1 2.56e-08, F2 2.68e-07, eps/delta=2.2e-08
+[xstar] antiderivative value at delta=1e-06: F1 2.40e-10, F2 9.71e-10, eps/delta=2.2e-10
+[xstar] antiderivative value at delta=0.0001: F1 2.65e-12, F2 1.81e-11, eps/delta=2.2e-12
+[small x] x=0.01: F1 1.68e-12, F2 1.68e-12, divided differences 3.96e-15, revised 1.79e-16
+[small x] x=0.0001: F1 1.05e-08, F2 1.05e-08, divided differences 1.04e-12, revised 6.87e-17
+[small x] x=1e-06: F1 9.07e-05, F2 9.07e-05, divided differences 4.56e-11, revised 2.73e-16
+[small x] x=1e-08: F1 1.00e+00, F2 1.00e+00, divided differences 1.69e-09, revised 5.97e-17
+[exp remark] naive 1.67e-01, expm1 rewrite 4.22e-09
+[alg1 submitted] n=-0.9: worst 39.4 eps at x=0.3238; predicted |F1(0)|/I(0.3) = 34 eps
+[alg1 submitted] n=-0.99: worst 427.3 eps at x=0.3049; predicted |F1(0)|/I(0.3) = 382 eps
+[kappa] m=1: kappa(r=1, n=-0.9) = 5.46; r where kappa=8: 0.616, w = 0.381, series terms there = 40
+[kappa] m=2: kappa(r=1, n=-0.9) = 21.4; r where kappa=8: 2.02, w = 0.669, series terms there = 104
+[kappa] m=3: kappa(r=1, n=-0.9) = 73.9; r where kappa=8: 3.15, w = 0.759, series terms there = 162
+[kappa] m=4: kappa(r=1, n=-0.9) = 240; r where kappa=8: 4.11, w = 0.804, series terms there = 218
+[revised dense] m=1, n=-0.9: worst 5.7 eps at x=0.285 (closed)
+[revised dense] m=1, n=-0.99: worst 5.5 eps at x=0.285 (closed)
+[revised dense] m=2, n=-0.9: worst 4.1 eps at x=0.737 (closed)
+[revised dense] m=4, n=-0.9: worst 10.5 eps at x=1.27 (series)

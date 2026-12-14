@@ -1,0 +1,21 @@
+seed 7: 29590 inputs; branches {'underflow': 7271, 'closed': 9036, 'overflow': 5214, 'series': 8066, 'closed-fallback': 3}
+exceptions: 0; accepted results with error > estimate: 0
+accepted (estimate <= 1e-6): worst error 1.1e-07 = 4.95e+08 eps, worst error/estimate 0.52, errors > 100 eps: 152
+accepted, exact value in [1e-280,1e300]: worst error for n <= 12: 19.0 eps; worst error/(|n|+m+1): 2.82 eps
+not accepted although exact value in [1e-280,1e300]: {}
+accepted: 17049; median error 0.717 eps, 95th percentile 4.84 eps
+false overflow: 0; false underflow: 0
+seed 11: 29586 inputs; branches {'underflow': 7217, 'series': 8056, 'overflow': 5201, 'closed': 9108, 'closed-fallback': 4}
+exceptions: 0; accepted results with error > estimate: 0
+accepted (estimate <= 1e-6): worst error 1.6e-07 = 7.39e+08 eps, worst error/estimate 0.58, errors > 100 eps: 142
+accepted, exact value in [1e-280,1e300]: worst error for n <= 12: 12.8 eps; worst error/(|n|+m+1): 2.37 eps
+not accepted although exact value in [1e-280,1e300]: {}
+accepted: 17124; median error 0.716 eps, 95th percentile 4.9 eps
+false overflow: 0; false underflow: 0
+seed 23: 29610 inputs; branches {'series': 8148, 'overflow': 5234, 'closed': 9008, 'underflow': 7217, 'closed-fallback': 3}
+exceptions: 0; accepted results with error > estimate: 0
+accepted (estimate <= 1e-6): worst error 1.8e-07 = 8.16e+08 eps, worst error/estimate 0.50, errors > 100 eps: 138
+accepted, exact value in [1e-280,1e300]: worst error for n <= 12: 20.8 eps; worst error/(|n|+m+1): 2.25 eps
+not accepted although exact value in [1e-280,1e300]: {}
+accepted: 17112; median error 0.71 eps, 95th percentile 4.91 eps
+false overflow: 0; false underflow: 0

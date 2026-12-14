@@ -1,0 +1,14 @@
+## deterministic cases
+  stable_I(1.0, 1.5e-323, 0.0, 1.0, 1) -> 5e-324 [monomial, ok=False]; exact 4.940656458e-324 (subnormal)
+  stable_I(1.0, 1e-323, 0.0, 1.0, 1) -> 5e-324 [monomial, ok=False]; exact 3.293770972e-324 (subnormal)
+  stable_I(2e-108, 1.0, 0.0, 0.0, 2) -> 5e-324 [monomial, ok=False]; exact 2.666666667e-324 (subnormal)
+  stable_I(1.0, 5e-324, 0.0, 1.0, 1) -> 0.0 [underflow, ok=False]; exact 1.646885486e-324 (zero)
+  stable_I(8.1e+102, 1.0, 0.0, 0.0, 2) -> 1.77147e+308 [monomial, ok=True]; exact 1.77147e+308 (normal)
+  stable_I(8.2e+102, 1.0, 0.0, 0.0, 2) -> inf [overflow, ok=False]; exact 1.837893333e+308 (inf)
+  stable_I(1e-150, 1e-10, 1e-15, 1.0, 1) -> 5e-316 [series, ok=True]; exact 5.0e-316 (subnormal)
+  stable_I(1.0, 1e+308, 1e+308, 1.0, 1) -> 8.333333333333335e+307 [closed, ok=True]; exact 8.333333333e+307 (normal)
+  stable_I(1e+300, 1e+300, 1.0, 0.0, 1) -> inf [overflow, ok=False]; exact 5.0e+599 (inf)
+## b = 0, a = k * 2^-1074 (k = 1..400), x = 1, n = 1, m = 1 and n = 0.5, m = 2
+## random inputs whose integral is within a factor 1e6 of a range limit
+  {'inputs': 3808, 'monomial': 1722, 'underflow': 729, 'overflow': 376, 'series': 778, 'closed': 203}
+  failures: 0

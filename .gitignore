@@ -1,16 +1,5 @@
 # Python
 .venv/
+.venv-cas/
 __pycache__/
 *.pyc
-
-# LaTeX build artifacts
-*.aux
-*.log
-*.out
-*.synctex.gz
-*.fls
-*.fdb_latexmk
-
-# Figure inspection rasters (keep the .pdf figures, drop PNG previews)
-*.png
-pagecheck*

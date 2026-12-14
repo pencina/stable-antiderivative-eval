@@ -1,0 +1,57 @@
+[
+ {
+  "suite": "n0_b0_x0",
+  "inputs": 850,
+  "accepted": 745,
+  "exceptions": 0,
+  "errors_above_estimate": 0,
+  "max_err_over_est": 0.3586122889422516,
+  "false_overflow": 0,
+  "false_underflow": 0,
+  "rejected_normal_in_range": 0,
+  "range_uncertain": 0,
+  "unreliable_reference": 0,
+  "branches": {
+   "closed": 156,
+   "series": 131,
+   "overflow": 31,
+   "series2": 72,
+   "underflow": 23,
+   "monomial": 387,
+   "zero": 50
+  },
+  "time_s": 1.8,
+  "normal": {
+   "accepted": 744,
+   "max_eps": 75.32205968744844,
+   "median_eps": 0.5166743349649192,
+   "p95_eps": 3.526262345189902
+  },
+  "subnormal": {
+   "accepted": 1,
+   "max_eps": 577.6126212972259,
+   "median_eps": 577.6126212972259,
+   "p95_eps": 577.6126212972259
+  },
+  "worst": {
+   "err_eps": 577.6126212972259,
+   "args": [
+    0.00022497985528904173,
+    0.011189950124422926,
+    0.0,
+    -10.979337013445239,
+    100
+   ],
+   "kw": {},
+   "branch": "monomial"
+  },
+  "examples": {
+   "above": [],
+   "false_overflow": [],
+   "false_underflow": [],
+   "rejected_in_range": [],
+   "range_uncertain": [],
+   "exceptions": []
+  }
+ }
+]
